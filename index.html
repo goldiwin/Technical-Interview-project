@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntervYou | Technical Interview Platform</title>
+    <meta name="description" content="Share and explore technical interview experiences, questions, and preparation strategies from top tech companies.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">IntervYou</div>
+        <div class="nav-actions">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search company or role...">
+            <div id="authButtons">
+                <button class="btn-primary" style="background: var(--bg-card); border: 1px solid var(--glass-border);" id="openLoginBtn">Login</button>
+                <button class="btn-primary" id="openSignupBtn">Sign Up</button>
+            </div>
+            <div id="userProfile" style="display: none; align-items: center; gap: 1rem;">
+                <span id="userNameDisplay" style="font-weight: 600;"></span>
+                <button class="btn-primary" style="background: var(--bg-card); font-size: 0.8rem; padding: 0.4rem 1rem;" id="logoutBtn">Logout</button>
+            </div>
+            <button class="btn-primary" id="openFormBtn">Share Experience</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="animate-fade">Ace Your Next <span style="color: var(--primary);">Technical Interview</span></h1>
+        <p class="animate-fade" style="animation-delay: 0.1s;">Real questions, proven strategies, and community-driven insights from developers who've been there.</p>
+    </header>
+
+    <main class="container">
+        <aside class="filters">
+            <div class="filter-group">
+                <h3>Companies</h3>
+                <div id="companyFilters">
+                    <span class="category-tag active" data-filter="all">All Companies</span>
+                    <!-- Dynamic -->
+                </div>
+            </div>
+            <div class="filter-group">
+                <h3>Question Topics</h3>
+                <div id="categoryFilters">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </aside>
+
+        <section class="experience-list" id="experienceList">
+            <!-- Experience cards will be injected here -->
+        </section>
+    </main>
+
+    <!-- Modal for adding experience -->
+    <div class="modal-overlay" id="formModal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 2rem;">Share Your Experience</h2>
+            <form id="experienceForm">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="formCompany" class="form-control" required placeholder="e.g., Google">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" id="formRole" class="form-control" required placeholder="e.g., Frontend Developer">
+                </div>
+                <div class="form-group">
+                    <label>Prep Strategy</label>
+                    <textarea id="formStrategy" class="form-control" rows="3" placeholder="What resources did you use?"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Post Experience</button>
+                    <button type="button" id="closeFormBtn" class="btn-primary" style="flex: 1; background: var(--bg-card);">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Login -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 2rem;">Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Login</button>
+                    <button type="button" class="btn-primary close-modal" style="flex: 1; background: var(--bg-card);">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Sign Up -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 2rem;">Join IntervYou</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Create Account</button>
+                    <button type="button" class="btn-primary close-modal" style="flex: 1; background: var(--bg-card);">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
